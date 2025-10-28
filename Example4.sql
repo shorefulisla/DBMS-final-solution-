@@ -51,10 +51,10 @@ INSERT INTO manages VALUES
 ('Arif', 'Arif'),
 ('Sajib', 'Arif');
 
--- Employees working at Sonali
+a.-- Employees working at Sonali
 SELECT employee_name FROM works WHERE company_name = 'Sonali';
 
--- Employees at Agrani with address
+b.-- Employees at Agrani with address
 SELECT e.employee_name, e.street, e.city FROM employee e JOIN works w ON e.employee_name = w.employee_name WHERE w.company_name = 'Agrani';
 
 -- Employees at Sonali earning > 10,000
@@ -108,14 +108,22 @@ WHERE employee_name IN (
     WHERE works.company_name = 'Agrani'
 );
 
+update works
+set salary=salary*1.10
+where employee_name in (select manager_name from managers) and company_name="Agrani";
+
+-- contradiction with me 
+
+
 -- Conditional raise for all managers
-UPDATE works
-SET salary = salary * 1.03
-WHERE employee_name IN (SELECT manager_name FROM manages) AND salary > 19000;
 
 UPDATE works
-SET salary = salary * 1.10
-WHERE employee_name IN (SELECT manager_name FROM manages) AND salary <= 19000;
+SET salary = CASE
+    WHEN salary>19000 THEN salary*1.03
+    ELSE salary*1.10
+END
+WHERE employee_name IN (SELECT manager_name FROM manages);
+
 
 -- Delete all employees of Janata Bank
 DELETE FROM works WHERE company_name = 'Janata';
